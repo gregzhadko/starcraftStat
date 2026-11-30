@@ -16,7 +16,8 @@ public class WebhookService(ILogger logger, IServiceProvider serviceProvider, IO
         var botClient = scope.ServiceProvider.GetRequiredService<ITelegramBotClient>();
 
         var webhookAddress = $"{_botConfig.HostAddress}/bot/{_botConfig.BotToken}";
-        logger.Information("Setting webhook: {WebhookAddress}", webhookAddress);
+        // The address contains the bot token: log only the host.
+        logger.Information("Setting webhook on {HostAddress}", _botConfig.HostAddress);
         await botClient.SetWebhookAsync(webhookAddress, allowedUpdates: Array.Empty<UpdateType>(), cancellationToken: cancellationToken);
     }
 
